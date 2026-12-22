@@ -237,6 +237,9 @@ blockquote p{font-size:1.125rem;line-height:1.6}summary{font-size:1.0625rem}
 .rev{scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}.rev img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}.by{color:#665b52;margin-top:auto}
 .stars{position:relative;display:inline-block;color:var(--clay);letter-spacing:.08em;line-height:1;white-space:nowrap}.stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--terra);font-style:normal}
 
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem var(--pad);padding:0 var(--pad) var(--gap)}.qa .link{display:inline-block;margin-top:1.5rem}.qa p a{text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:900px){.qa{grid-template-columns:minmax(0,1fr)}}
+
 /* Tablet and small laptop */
 @media (max-width:1180px){
   .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.story-b{display:none}
