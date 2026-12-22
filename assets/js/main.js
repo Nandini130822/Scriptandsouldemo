@@ -1,5 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const img = n => `assets/img/${n}.webp`, inr = n => '₹' + n.toLocaleString('en-IN');
+const base = document.documentElement.dataset.base || '';
+const img = n => `${base}assets/img/${n}.webp`, inr = n => '₹' + n.toLocaleString('en-IN');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const products = {
@@ -49,12 +50,12 @@ addEventListener('scroll', () => {
   const y = scrollY; nav.classList.toggle('solid', y > ($('.hero') ? innerHeight * .7 : 10));
   if (Math.abs(y - last) > 6) { nav.classList.toggle('away', y > last && y > 200); last = y; }
 }, { passive: true });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-$$('.intro, .collection h2, .card, .bundle-copy, .story > *, .craft, .quotes > *').forEach(el => { el.classList.add('rv'); io.observe(el); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px 15% 0px' });
+$$('.rv, .intro, .collection h2, .card, .bundle-copy, .story > *, .craft, .quotes > *').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
 /* Films */
 if ($('.reel')) $('.reel').innerHTML = ['First Blush', 'First Blush', 'The Unwritten', 'Story Bundle'].map((n, i) =>
-  `<button class="film" aria-label="Film ${i + 1}, toggle sound"><video src="assets/video/film-${i + 1}.mp4" poster="assets/video/film-${i + 1}.jpg" muted loop playsinline preload="none"></video><span>Tap for sound</span></button>`).join('');
+  `<button class="film" aria-label="Film ${i + 1}, toggle sound"><video src="${base}assets/video/film-${i + 1}.mp4" poster="${base}assets/video/film-${i + 1}.jpg" muted loop playsinline preload="none"></video><span>Tap for sound</span></button>`).join('');
 const vids = $$('.film video');
 const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
 vids.forEach(v => { seen.observe(v); v.parentNode.onclick = () => {
@@ -95,7 +96,7 @@ function drawBag() {
   $('.bag-items').innerHTML = ids.length ? ids.map(i => { const p = products[i]; return `<div class="item"><img src="${img(p.thumb)}" alt=""><div><h3>${p.name}</h3><p>${p.size}</p><div class="qty"><button data-q="-1" data-id="${i}" aria-label="Remove one ${p.name}">−</button><span>${bag[i]}</span><button data-q="1" data-id="${i}" aria-label="Add one ${p.name}">+</button></div></div><p>${inr(p.price * bag[i])}</p></div>`; }).join('')
     : '<p class="empty">Nothing here yet. The Story Bundle is a good first page.</p><button class="btn btn-dark" data-add="story-bundle">Add the Story Bundle</button>';
   $('.bag-foot').hidden = !ids.length;
-  $('.bag-foot').innerHTML = `<div class="row total"><span>Subtotal</span><span>${inr(total)}</span></div><p>Extra savings on UPI and prepaid orders.</p><button class="btn btn-dark" data-checkout>Checkout</button>`;
+  $('.bag-foot').innerHTML = `<div class="row total"><span>Subtotal</span><span>${inr(total)}</span></div><p>₹100 off at checkout when you pay by UPI or prepaid.</p><button class="btn btn-dark" data-checkout>Checkout</button>`;
 }
 drawBag();
 document.addEventListener('click', e => {
