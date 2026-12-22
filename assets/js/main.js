@@ -15,40 +15,45 @@ const products = {
   'story-bundle': { name: 'Story Bundle', size: '3 × 10 ml', price: 1099, was: 2000, thumb: 't-sb' }
 };
 
-/* Collection */
+/* Shelf: home, shop and "you may also like" */
 const scents = Object.entries(products).filter(([, p]) => p.phases);
-$('.shelf').innerHTML = scents.map(([id, p]) => `<article class="card" id="${id}">
-  <a class="shot" href="#notes" data-note="${id}" aria-label="Read the notes of ${p.name}"><img src="${img(p.thumb.replace('t-', 's-'))}" alt="${p.name}, 50 ml bottle" loading="lazy"><img src="${img(p.thumb.replace('t-', 'b-'))}" alt="" loading="lazy"></a>
-  <h3 class="name">${p.name}</h3>
-  <p>${p.phases.map(x => x[2][0]).join(', ')}</p>
+$$('.shelf').forEach(shelf => {
+  const list = Object.entries(products).filter(([id, p]) => shelf.dataset.except ? id !== shelf.dataset.except : p.phases);
+  shelf.innerHTML = list.map(([id, p]) => `<article class="card">
+  <a href="${id}.html"><div class="shot"><img src="${img(p.phases ? p.thumb.replace('t-', 's-') : 't-sb')}" alt="${p.name}" loading="lazy"><img src="${img(p.phases ? p.thumb.replace('t-', 'b-') : 'ribbon')}" alt="" loading="lazy"></div>
+  <h3 class="name">${p.name}</h3></a>
+  <p>${p.phases ? p.phases.map(x => x[2][0]).join(', ') : 'All three, 10 ml each'}</p>
   <div class="card-row"><p>${inr(p.price)} <s>${inr(p.was)}</s></p><button data-add="${id}" aria-label="Add ${p.name} to bag">Add to bag</button></div>
 </article>`).join('');
+});
 
-/* Notes */
-const mood = { 'first-blush': 'dreamer', 'library-date': 'thinker', 'the-unwritten': 'explorer' };
-$('.notes-img').innerHTML = scents.map(([id, p]) => `<img src="${img(mood[id])}" data-id="${id}" alt="${p.name}" loading="lazy">`).join('');
-$('.tabs').innerHTML = scents.map(([id, p]) => `<button role="tab" aria-controls="sheet" data-note="${id}">${p.name}</button>`).join('');
-function showNotes(id) {
-  const p = products[id], old = $('.sheet');
-  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.note === id));
-  $$('.notes-img img').forEach(i => { i.classList.toggle('on', i.dataset.id === id); i.ariaHidden = i.dataset.id !== id; });
-  old.innerHTML = `<p class="lead">${p.text}</p><dl>${p.phases.map(([ph, , n]) => `<div><dt>${ph}</dt><dd>${n.join(', ')}</dd></div>`).join('')}</dl>`;
-  old.style.animation = 'none'; old.offsetWidth; old.style.animation = '';
+/* Notes (home) */
+if ($('#notes')) {
+  const people = { 'first-blush': ['dreamer', 'For the Dreamer, stepping into something new.'], 'library-date': ['thinker', 'For the Thinker, who finds meaning in the moments between the words.'], 'the-unwritten': ['explorer', 'For the Explorer, who makes their own way.'] };
+  $('.notes-img').innerHTML = scents.map(([id, p]) => `<img src="${img(people[id][0])}" data-id="${id}" alt="${p.name}" loading="lazy">`).join('');
+  $('.tabs').innerHTML = scents.map(([id, p]) => `<button role="tab" aria-controls="sheet" data-note="${id}">${p.name}</button>`).join('');
+  const show = id => {
+    const p = products[id], el = $('.sheet');
+    $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.note === id));
+    $$('.notes-img img').forEach(i => { i.classList.toggle('on', i.dataset.id === id); i.ariaHidden = i.dataset.id !== id; });
+    el.innerHTML = `<p class="who">${people[id][1]}</p><p class="lead">${p.text}</p><dl>${p.phases.map(([ph, , n]) => `<div><dt>${ph}</dt><dd>${n.join(', ')}</dd></div>`).join('')}</dl><a class="link" href="${id}.html">Discover ${p.name}</a>`;
+    el.style.animation = 'none'; el.offsetWidth; el.style.animation = '';
+  };
+  $$('.tabs button').forEach(b => b.onclick = () => show(b.dataset.note));
+  show('library-date');
 }
-showNotes('library-date');
-document.addEventListener('click', e => { const t = e.target.closest('[data-note]'); if (t) showNotes(t.dataset.note); });
 
 /* Nav and reveals */
 const nav = $('.nav'); let last = scrollY;
 addEventListener('scroll', () => {
-  const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .7);
+  const y = scrollY; nav.classList.toggle('solid', y > ($('.hero') ? innerHeight * .7 : 10));
   if (Math.abs(y - last) > 6) { nav.classList.toggle('away', y > last && y > 200); last = y; }
 }, { passive: true });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.intro, .collection h2, .card, .bundle-copy, .story > *, .craft, .quotes > *').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
 /* Films */
-$('.reel').innerHTML = ['First Blush', 'First Blush', 'The Unwritten', 'Story Bundle'].map((n, i) =>
+if ($('.reel')) $('.reel').innerHTML = ['First Blush', 'First Blush', 'The Unwritten', 'Story Bundle'].map((n, i) =>
   `<button class="film" aria-label="Film ${i + 1}, toggle sound"><video src="assets/video/film-${i + 1}.mp4" poster="assets/video/film-${i + 1}.jpg" muted loop playsinline preload="none"></video><span>Tap for sound</span></button>`).join('');
 const vids = $$('.film video');
 const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !calm ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
@@ -57,9 +62,24 @@ vids.forEach(v => { seen.observe(v); v.parentNode.onclick = () => {
   v.muted = !on; if (on) v.nextElementSibling.textContent = 'Mute'; v.play();
 }; });
 
+$$('.reelwide video').forEach(v => seen.observe(v));
+
+/* Product page */
+$$('.stepper button').forEach(b => b.onclick = () => { const o = $('.stepper output'); o.value = Math.max(1, Math.min(10, +o.value + +b.dataset.step)); });
+const bar = $('.stickybuy');
+if (bar) new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle('on', on); bar.ariaHidden = !on; $('button', bar).tabIndex = on ? 0 : -1; }).observe($('.add-row'));
+
+/* Contact: opens the visitor's mail app with the message filled in */
+const form = $('#contact-form');
+if (form) form.onsubmit = e => {
+  e.preventDefault(); const f = new FormData(form);
+  location.href = `mailto:hello@thescriptandsoul.com?subject=${encodeURIComponent('Message from ' + f.get('name'))}&body=${encodeURIComponent(f.get('message') + '\n\n' + f.get('name') + '\n' + f.get('email'))}`;
+  $('[role=status]', form).textContent = 'Your email app will open with the message ready to send.';
+};
+
 /* Menu */
-const links = [['First Blush', '#first-blush', 'dreamer'], ['Library Date', '#library-date', 'thinker'], ['The Unwritten', '#the-unwritten', 'explorer'], ['Story Bundle', '#bundle', 'glass']];
-$('.menu nav').innerHTML = links.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('') + '<a class="minor" href="#notes">Read the notes</a><a class="minor" href="#craft">The craft</a><a class="minor" href="#story">Our story</a><a class="minor" href="https://thescriptandsoul.com/pages/faq" target="_blank" rel="noopener">Questions</a>';
+const links = [['First Blush', 'first-blush.html', 'dreamer'], ['Library Date', 'library-date.html', 'thinker'], ['The Unwritten', 'the-unwritten.html', 'explorer'], ['Story Bundle', 'story-bundle.html', 'glass']];
+$('.menu nav').innerHTML = links.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('') + '<div class="minors"><a href="shop.html">Shop all</a><a href="our-story.html">Our story</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a></div>';
 $('.menu-img').innerHTML = links.map((l, i) => `<img src="${img(l[2])}" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('');
 $$('.menu nav a').forEach((a, i) => {
   a.onpointerenter = () => i < 4 && $$('.menu-img img').forEach((m, j) => m.classList.toggle('on', i === j));
@@ -67,9 +87,10 @@ $$('.menu nav a').forEach((a, i) => {
 });
 
 /* Bag */
-const bag = {};
+const bag = (() => { try { return JSON.parse(localStorage.getItem('ss-bag')) || {}; } catch { return {}; } })();
 function drawBag() {
   const ids = Object.keys(bag), n = ids.reduce((t, i) => t + bag[i], 0), total = ids.reduce((t, i) => t + bag[i] * products[i].price, 0);
+  try { localStorage.setItem('ss-bag', JSON.stringify(bag)); } catch {}
   $('.bag-count').textContent = n;
   $('.bag-items').innerHTML = ids.length ? ids.map(i => { const p = products[i]; return `<div class="item"><img src="${img(p.thumb)}" alt=""><div><h3>${p.name}</h3><p>${p.size}</p><div class="qty"><button data-q="-1" data-id="${i}" aria-label="Remove one ${p.name}">−</button><span>${bag[i]}</span><button data-q="1" data-id="${i}" aria-label="Add one ${p.name}">+</button></div></div><p>${inr(p.price * bag[i])}</p></div>`; }).join('')
     : '<p class="empty">Nothing here yet. The Story Bundle is a good first page.</p><button class="btn btn-dark" data-add="story-bundle">Add the Story Bundle</button>';
@@ -81,7 +102,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-add],[data-q],[data-open],[data-close],[data-checkout]');
   if (e.target.matches('dialog')) return e.target.close();
   if (!t) return; const d = t.dataset;
-  if (d.add) { bag[d.add] = (bag[d.add] || 0) + 1; drawBag(); if (!$('#bag').open) $('#bag').showModal(); }
+  if (d.add) { bag[d.add] = (bag[d.add] || 0) + ('withqty' in d ? +$('.stepper output').value : 1); drawBag(); if (!$('#bag').open) $('#bag').showModal(); }
   if (d.q) { bag[d.id] += +d.q; if (bag[d.id] < 1) delete bag[d.id]; drawBag(); }
   if (d.open) $('#' + d.open).showModal();
   if ('close' in d) t.closest('dialog').close();
