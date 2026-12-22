@@ -78,6 +78,9 @@ if (form) form.onsubmit = e => {
   $('[role=status]', form).textContent = 'Your email app will open with the message ready to send.';
 };
 
+/* Review carousel */
+$$('[data-slide]').forEach(b => b.onclick = () => { const r = $('.rev-row'); r.scrollBy({ left: b.dataset.slide * r.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' }); });
+
 /* Menu */
 const links = [['First Blush', 'first-blush.html', 'dreamer'], ['Library Date', 'library-date.html', 'thinker'], ['The Unwritten', 'the-unwritten.html', 'explorer'], ['Story Bundle', 'story-bundle.html', 'glass']];
 $('.menu nav').innerHTML = links.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('') + '<div class="minors"><a href="shop.html">Shop all</a><a href="our-story.html">Our story</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a></div>';

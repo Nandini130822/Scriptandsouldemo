@@ -230,6 +230,13 @@ blockquote p{font-size:1.125rem;line-height:1.6}summary{font-size:1.0625rem}
 .intro p,.sheet .lead,.st-quote p,.st-open h1,.reelwide h2,.tag,blockquote p,summary,.sign,.defs{font-family:var(--sans);font-weight:300;letter-spacing:-.005em}
 .tag,summary,.sign,blockquote p{font-weight:400;letter-spacing:0}
 
+/* Reviews */
+.revs{padding:var(--gap) var(--pad)}.revs-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:clamp(1.75rem,3vw,2.75rem)}
+.arrows{display:flex;gap:.5rem}.arrows button{width:3rem;height:3rem;border:1px solid var(--ink);transition:.3s}.arrows button:hover{background:var(--ink);color:#fff}
+.rev-row{display:grid;grid-auto-flow:column;grid-auto-columns:min(19rem,76vw);gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(var(--pad)*-1);padding-right:var(--pad)}
+.rev{scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}.rev img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}.by{color:#665b52;margin-top:auto}
+.stars{position:relative;display:inline-block;color:var(--clay);letter-spacing:.08em;line-height:1;white-space:nowrap}.stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--terra);font-style:normal}
+
 /* Tablet and small laptop */
 @media (max-width:1180px){
   .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.story-b{display:none}
