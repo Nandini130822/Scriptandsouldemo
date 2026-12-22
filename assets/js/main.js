@@ -1,6 +1,5 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const img = n => `assets/img/${n}.webp`, inr = n => '₹' + n.toLocaleString('en-IN');
-const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const products = {
@@ -16,79 +15,38 @@ const products = {
   'story-bundle': { name: 'Story Bundle', size: '3 × 10 ml', price: 1099, was: 2000, thumb: 't-sb' }
 };
 
-/* Chapters */
-$('#chapters').innerHTML = Object.entries(products).filter(([, p]) => p.phases).map(([id, p]) => `
-<section class="chapter c-${id}" id="${id}" data-tone="${id === 'library-date' ? 'dark' : 'light'}">
-  <div class="chapter-in">
-    <div class="stage">${p.phases.map(([ph, im], i) => `<img src="${img(im)}" alt="${i ? '' : p.name + ' bottle'}" class="${i ? '' : 'on'}">`).join('')}</div>
-    <div class="leaf">
-      <div><h2>${p.name}</h2><p class="leaf-text">${p.text}</p></div>
-      <div class="unfold">
-        <div class="phases" role="group" aria-label="How ${p.name} unfolds">${p.phases.map(([ph], i) => `<button aria-current="${!i}">${ph}</button>`).join('')}</div>
-        <div class="notes">${p.phases.map(([, , n], i) => `<ul class="${i ? '' : 'on'}">${n.map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}</div>
-      </div>
-      <div class="buy"><p class="price">${inr(p.price)} <s>${inr(p.was)}</s><span class="size">${p.size.replace(' extrait de parfum', ', extrait')}</span></p>
-      <button class="btn btn-dark" data-add="${id}" aria-label="Add ${p.name} to bag">Add to bag</button></div>
-    </div>
-  </div>
-</section>`).join('');
-const chapters = $$('.chapter').map(el => ({ el, now: 0, imgs: $$('.stage img', el), btns: $$('.phases button', el), lists: $$('.notes ul', el), rail: $('.phases', el) }));
-chapters.forEach(c => c.btns.forEach((b, i) => b.onclick = () => {
-  const run = c.el.offsetHeight - innerHeight;
-  scrollTo({ top: c.el.offsetTop + run * (i + .5) / 3 });
-}));
-function setPhase(c, n) {
-  c.now = n;
-  c.imgs.forEach((im, i) => im.classList.toggle('on', i <= n));
-  c.lists.forEach((l, i) => l.classList.toggle('on', i === n));
-  c.btns.forEach((b, i) => b.setAttribute('aria-current', i === n));
-}
+/* Collection */
+const scents = Object.entries(products).filter(([, p]) => p.phases);
+const nameClass = id => id === 'the-unwritten' ? 'name caps' : 'name';
+$('.shelf').innerHTML = scents.map(([id, p]) => `<article class="card" id="${id}">
+  <a class="shot" href="#notes" data-note="${id}" aria-label="Read the notes of ${p.name}"><img src="${img(p.thumb.replace('t-', 's-'))}" alt="${p.name}, 50 ml bottle" loading="lazy"><img src="${img(p.thumb.replace('t-', 'b-'))}" alt="" loading="lazy"></a>
+  <h3 class="${nameClass(id)}">${p.name}</h3>
+  <p>${p.phases.map(x => x[2][0]).join(', ')}</p>
+  <div class="card-row"><p>${inr(p.price)} <s>${inr(p.was)}</s></p><button data-add="${id}" aria-label="Add ${p.name} to bag">Add to bag</button></div>
+</article>`).join('');
 
-/* Scroll-driven work, one rAF */
-const scrub = $('.scrub');
-scrub.innerHTML = scrub.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
-const words = $$('span', scrub), craft = $('.craft-img'), heroImg = $('.hero-img'), nav = $('.nav');
-const toned = $$('main > section, .chapter, .craft-img, footer');
-let last = scrollY, queued = false;
-function frame() {
-  queued = false;
-  const vh = innerHeight, y = scrollY;
-  const s = scrub.getBoundingClientRect(), sp = clamp((vh * .82 - s.top) / (s.height + vh * .3));
-  words.forEach((w, i) => w.style.setProperty('--o', clamp(sp * (words.length + 4) - i, .14)));
-  for (const c of chapters) {
-    const r = c.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue;
-    const p = clamp(-r.top / (r.height - vh)); c.rail.style.setProperty('--p', p);
-    const n = Math.min(2, Math.floor(p * 3)); if (n !== c.now) setPhase(c, n);
-  }
-  const cr = craft.getBoundingClientRect(); if (!calm) craft.style.setProperty('--y', clamp((vh - cr.top) / (vh + cr.height)));
-  if (!calm && y < vh && innerWidth > 820) heroImg.style.transform = `translateY(${y * .22}px)`;
-  let tone = 'dark'; for (const t of toned) { const r = t.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) tone = t.dataset.tone; }
-  nav.dataset.tone = tone;
-  nav.classList.toggle('solid', y > vh * .8);
-  if (Math.abs(y - last) > 6) { nav.classList.toggle('away', y > last && y > 120); last = y; }
+/* Notes */
+const mood = { 'first-blush': 'dreamer', 'library-date': 'thinker', 'the-unwritten': 'explorer' };
+$('.notes-img').innerHTML = scents.map(([id, p]) => `<img src="${img(mood[id])}" data-id="${id}" alt="${p.name}" loading="lazy">`).join('');
+$('.tabs').innerHTML = scents.map(([id, p]) => `<button role="tab" aria-controls="sheet" data-note="${id}">${p.name}</button>`).join('');
+function showNotes(id) {
+  const p = products[id], old = $('.sheet');
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.note === id));
+  $$('.notes-img img').forEach(i => { i.classList.toggle('on', i.dataset.id === id); i.ariaHidden = i.dataset.id !== id; });
+  old.innerHTML = `<p class="lead">${p.text}</p><dl>${p.phases.map(([ph, , n]) => `<div><dt>${ph}</dt><dd>${n.join(', ')}</dd></div>`).join('')}</dl>`;
+  old.style.animation = 'none'; old.offsetWidth; old.style.animation = '';
 }
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); frame();
+showNotes('library-date');
+document.addEventListener('click', e => { const t = e.target.closest('[data-note]'); if (t) showNotes(t.dataset.note); });
 
-/* Finder */
-const people = {
-  dreamer: ['first-blush', 'For the Dreamer, stepping into something new.'],
-  thinker: ['library-date', 'For the Thinker, who finds meaning in the moments between the words.'],
-  explorer: ['the-unwritten', 'For the Explorer, who makes their own way.']
-};
-const moods = [['Starting fresh', 'dreamer'], ['Falling in love', 'thinker'], ['Finding myself', 'dreamer'], ['Feeling free', 'explorer'], ['Making memories', 'thinker'], ['Chasing dreams', 'explorer']];
-$('.moods').innerHTML = moods.map(([m]) => `<button>${m}</button>`).join('');
-$('.finder-imgs').innerHTML = Object.keys(people).map(k => `<img src="${img(k)}" data-k="${k}" alt="${products[people[k][0]].name}" loading="lazy">`).join('');
-let mood = -1;
-function pick(i) {
-  if (i === mood) return; mood = i;
-  const k = moods[i][1], [id, line] = people[k];
-  $$('.moods button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-  $$('.finder-imgs img').forEach(m => { m.classList.toggle('on', m.dataset.k === k); m.ariaHidden = m.dataset.k !== k; });
-  $('.finder-card').innerHTML = `<p><strong>${products[id].name}</strong>${line}</p><a class="link" href="#${id}">Read it</a>`;
-}
-$$('.moods button').forEach((b, i) => { b.onclick = () => pick(i); b.onpointerenter = e => e.pointerType === 'mouse' && pick(i); });
-pick(0);
+/* Nav and reveals */
+const nav = $('.nav'); let last = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .7);
+  if (Math.abs(y - last) > 6) { nav.classList.toggle('away', y > last && y > 200); last = y; }
+}, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.intro, .collection h2, .card, .bundle-copy, .story > *, .craft, .quotes > *').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
 /* Films */
 $('.reel').innerHTML = ['First Blush', 'First Blush', 'The Unwritten', 'Story Bundle'].map((n, i) =>
@@ -100,27 +58,9 @@ vids.forEach(v => { seen.observe(v); v.parentNode.onclick = () => {
   v.muted = !on; if (on) v.nextElementSibling.textContent = 'Mute'; v.play();
 }; });
 
-/* Voices */
-const voices = [
-  ['Nikhil Saini', 'First Blush feels fresh, clean and effortless. It’s the kind of scent I’d reach for every morning without thinking twice.'],
-  ['Harsh Vyas', 'Library Date has this warm, comforting feeling that makes you want to stay a little longer. The coffee and hazelnut notes really stand out.'],
-  ['Deepak Rathore', 'The Unwritten is sharp and magnetic. I wore it to a pitch and it stayed with me all night.'],
-  ['Manish Choudhary', 'The scent feels elegant, personal, and unlike anything else sitting on my shelf.'],
-  ['Ritu Saxena', 'Beautifully balanced and long-lasting. I kept catching little traces of it throughout the day.'],
-  ['Nisha Jain', 'Warm, memorable, and effortless. It has quickly become the fragrance I reach for most.']
-];
-const quote = $('blockquote');
-$('.names').innerHTML = voices.map(v => `<button>${v[0]}</button>`).join('');
-function say(i) {
-  $$('.names button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-  quote.classList.add('swap');
-  setTimeout(() => { $('p', quote).textContent = `“${voices[i][1]}”`; quote.classList.remove('swap'); }, calm ? 0 : 320);
-}
-$$('.names button').forEach((b, i) => b.onclick = () => say(i)); say(2);
-
 /* Menu */
 const links = [['First Blush', '#first-blush', 'dreamer'], ['Library Date', '#library-date', 'thinker'], ['The Unwritten', '#the-unwritten', 'explorer'], ['Story Bundle', '#bundle', 'glass']];
-$('.menu nav').innerHTML = links.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('') + '<a class="minor" href="#finder">Find your chapter</a><a class="minor" href="#craft">The craft</a><a class="minor" href="#story">Our story</a><a class="minor" href="#faq">Questions</a>';
+$('.menu nav').innerHTML = links.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('') + '<a class="minor" href="#notes">Read the notes</a><a class="minor" href="#craft">The craft</a><a class="minor" href="#story">Our story</a><a class="minor" href="https://thescriptandsoul.com/pages/faq" target="_blank" rel="noopener">Questions</a>';
 $('.menu-img').innerHTML = links.map((l, i) => `<img src="${img(l[2])}" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('');
 $$('.menu nav a').forEach((a, i) => {
   a.onpointerenter = () => i < 4 && $$('.menu-img img').forEach((m, j) => m.classList.toggle('on', i === j));

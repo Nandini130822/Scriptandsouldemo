@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Script & Soul | Extrait de Parfum</title>
 <meta name="description" content="Three extraits de parfum, each written around an emotion. Made in India, for every chapter of your story.">
-<meta name="theme-color" content="#060404">
-<link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/hero.webp" as="image">
+<meta name="theme-color" content="#f0d8cc">
+<link rel="preload" href="assets/fonts/BodoniModa-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/uw2.webp" as="image">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -15,75 +15,49 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" data-tone="dark">
+<header class="nav" >
   <button class="nav-btn" data-open="menu">Menu</button>
   <a class="nav-logo" href="#top" aria-label="Script & Soul, home"><img src="assets/img/logo-light.png" alt="Script & Soul" width="900" height="319"></a>
   <button class="nav-btn" data-open="bag">Bag <span class="bag-count" aria-live="polite">0</span></button>
 </header>
 
 <main id="main">
-  <section class="hero" id="top" data-tone="dark">
-    <div class="hero-img"><img src="assets/img/hero.webp" alt="A woman half in shadow, holding a bottle of First Blush" width="1080" height="1080" fetchpriority="high"></div>
-    <div class="hero-copy">
-      <h1 aria-label="Every chapter of your story deserves its own fragrance.">
-        <span class="line"><span>Every chapter</span></span>
-        <span class="line"><span>of your story</span></span>
-        <span class="line"><span>deserves its</span></span>
-        <span class="line"><span><em>own fragrance.</em></span></span>
-      </h1>
-      <div class="hero-act">
-        <a class="btn btn-cream" href="#first-blush">Discover yours</a>
-        <a class="link" href="#bundle">Try all three, ₹1,099</a>
-      </div>
+  <section class="hero" id="top">
+    <div class="hero-img"><img src="assets/img/uw2.webp" alt="A hand reaching for a bottle of The Unwritten, draped in sheer silk" width="1080" height="1080" fetchpriority="high"></div>
+    <h1><span>Same scent.</span> <span>Different story.</span></h1>
+    <div class="hero-foot">
+      <p>Three extraits de parfum, each written around an emotion.</p>
+      <a class="btn" href="#collection">Discover the collection</a>
     </div>
   </section>
 
-  <section class="manifesto" data-tone="light">
-    <p class="scrub">Fragrance is more than something you wear. It is something you feel, remember, and make your own.</p>
-    <div class="creed">
-      <p><em>Script</em> is the story we write.</p>
-      <img src="assets/img/logo-colour.png" alt="" class="emblem" width="900" height="324">
-      <p><em>Soul</em> is the emotion we carry.</p>
+  <section class="intro">
+    <img src="assets/img/logo-colour.png" alt="" class="emblem" width="900" height="324">
+    <p>Fragrance is more than something you wear. It is something you feel, remember, and make your own.</p>
+  </section>
+
+  <section class="collection" id="collection">
+    <h2>The collection</h2>
+    <div class="shelf"></div>
+  </section>
+
+  <section class="notes" id="notes">
+    <div class="notes-img"></div>
+    <div class="notes-copy">
+      <div class="tabs" role="tablist" aria-label="Fragrances"></div>
+      <div class="sheet" role="tabpanel" id="sheet" aria-live="polite"></div>
     </div>
   </section>
 
-  <div id="chapters"></div>
-
-  <section class="finder" id="finder" data-tone="dark">
-    <div class="finder-copy">
-      <h2>Which version of you are you becoming?</h2>
-      <div class="moods" role="group" aria-label="Choose the chapter you are in"></div>
-    </div>
-    <div class="finder-view">
-      <div class="finder-imgs"></div>
-      <div class="finder-card" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="craft" id="craft" data-tone="light">
-    <div class="craft-top">
-      <h2>The craft behind the chapters</h2>
-      <p>Emotion first. Formula second. Original compositions, designed to unfold and adapt to your climate.</p>
-    </div>
-    <div class="craft-img" data-tone="dark"><img src="assets/img/slab.webp" alt="Script & Soul bottles scattered across a slab of warm wood" loading="lazy" width="2000" height="1334"></div>
-    <dl class="facts">
-      <div><dt>25%</dt><dd>Fragrance oil. True extrait de parfum strength.</dd></div>
-      <div><dt>8+ hrs</dt><dd>Of wear, with rich top, heart and base notes that unfold through the day.</dd></div>
-      <div><dt>100%</dt><dd>Original scents, crafted from the ground up. No clones, no dupes.</dd></div>
-      <div><dt>India</dt><dd>Where it is made, and the heat and humidity it is made for.</dd></div>
-    </dl>
-    <p class="certs">IFRA compliant. FDCA approved. GMP-certified manufacturing.</p>
-  </section>
-
-  <section class="bundle" id="bundle" data-tone="accent">
-    <div class="bundle-img"><img src="assets/img/bundle.webp" alt="The Story Bundle open, showing three 10 ml vials in a red box" loading="lazy" width="2000" height="2000"></div>
+  <section class="bundle" id="bundle">
     <div class="bundle-copy">
-      <h2>Three chapters, <em>one box.</em></h2>
-      <p>First Blush, Library Date and The Unwritten, 10 ml each. Live with all three, then choose the one that feels like you.</p>
-      <p>₹500 of it comes back to you on your next 50 ml.</p>
-      <div class="buy"><p class="price">₹1,099 <s>₹2,000</s></p><button class="btn btn-dark" data-add="story-bundle">Add the Story Bundle</button></div>
-      <p class="small">₹999 when you pay by UPI or prepaid.</p>
+      <h2>Begin with all three</h2>
+      <p>The Story Bundle holds First Blush, Library Date and The Unwritten, 10 ml each. Live with them, then choose the one that feels like you.</p>
+      <p>₹500 returns to you on your next 50 ml.</p>
+      <p class="price">₹1,099 <s>₹2,000</s></p>
+      <button class="btn btn-solid" data-add="story-bundle">Add to bag</button>
     </div>
+    <div class="bundle-img"><img src="assets/img/ribbon.webp" alt="Three 10 ml vials tied with a red satin ribbon" loading="lazy" width="1080" height="1080"></div>
   </section>
 
   <section class="films" id="films" data-tone="dark">
@@ -91,40 +65,42 @@
     <div class="reel" tabindex="0" role="region" aria-label="Films from the Script & Soul community"></div>
   </section>
 
-  <section class="voices" data-tone="light">
-    <h2 class="vh">Stories from those who found theirs</h2>
-    <blockquote aria-live="polite"><p></p></blockquote>
-    <div class="names" role="group" aria-label="Choose a review"></div>
-  </section>
-
-  <section class="founder" id="story" data-tone="light">
-    <div class="founder-img"><img src="assets/img/founder.webp" alt="Friends at a table reaching for two Script & Soul bottles" loading="lazy" width="1600" height="2000"></div>
-    <div class="founder-copy">
+  <section class="story" id="story">
+    <div class="story-copy">
       <h2>Born between a solo journey and a leap of faith</h2>
       <p>For years, I collected stories through travel: wandering unfamiliar streets, meeting people from different walks of life, and discovering parts of myself I never knew existed.</p>
       <p>Some memories lasted for years. Others faded with time. But what remained was the feeling.</p>
-      <p class="pull">What if a scent could transport us back to a feeling we never wanted to lose?</p>
       <p class="sign">Founder, Script & Soul</p>
     </div>
+    <figure class="story-a"><img src="assets/img/founder.webp" alt="Friends at a table reaching for two Script & Soul bottles" loading="lazy" width="1600" height="2000"></figure>
+    <figure class="story-b"><img src="assets/img/ld3.webp" alt="Library Date in warm afternoon light" loading="lazy" width="1122" height="1402"></figure>
   </section>
 
-  <section class="faq" id="faq" data-tone="light">
-    <h2>Before you choose</h2>
-    <div>
-      <details><summary>How long do the fragrances last?</summary><p>They are extraits de parfum with a 25% fragrance oil concentration, designed for long-lasting wear. Performance can vary with skin, application, weather and body chemistry.</p></details>
-      <details><summary>Are they genderless?</summary><p>Yes, all of them. Fragrance has no gender. It is about personality, mood, and what you connect with.</p></details>
-      <details><summary>When will my order arrive?</summary><p>Orders ship within 1–2 business days. Delivery across India usually takes 4–12 business days, depending on your location.</p></details>
-      <details><summary>What if I don't like the scent?</summary><p>Fragrance is personal, so we recommend starting with the Story Bundle before a full-size bottle. We do not accept returns for change of mind.</p></details>
+  <section class="craft" id="craft">
+    <h2>Emotion first. Formula second.</h2>
+    <dl>
+      <div><dt>25%</dt><dd>Fragrance oil, at extrait de parfum strength</dd></div>
+      <div><dt>8+ hours</dt><dd>Of wear, unfolding from morning to evening</dd></div>
+      <div><dt>Original</dt><dd>Composed from the ground up. No clones, no dupes</dd></div>
+      <div><dt>India</dt><dd>Where it is made, and the climate it is made for</dd></div>
+    </dl>
+  </section>
+
+  <section class="voices">
+    <h2>Stories from those who found theirs</h2>
+    <div class="quotes">
+      <blockquote><p>First Blush feels fresh, clean and effortless. It’s the kind of scent I’d reach for every morning without thinking twice.</p><cite>Nikhil Saini</cite></blockquote>
+      <blockquote><p>Library Date has this warm, comforting feeling that makes you want to stay a little longer. The coffee and hazelnut notes really stand out.</p><cite>Harsh Vyas</cite></blockquote>
+      <blockquote><p>The Unwritten is sharp and magnetic. I wore it to a pitch and it stayed with me all night.</p><cite>Deepak Rathore</cite></blockquote>
     </div>
   </section>
 </main>
 
-<footer data-tone="dark">
-  <p class="foot-line">Same scent. <em>Different story.</em></p>
+<footer>
   <div class="foot-grid">
     <img src="assets/img/logo-light.png" alt="Script & Soul" width="900" height="319" loading="lazy">
     <nav aria-label="Shop"><a href="#first-blush">First Blush</a><a href="#library-date">Library Date</a><a href="#the-unwritten">The Unwritten</a><a href="#bundle">Story Bundle</a></nav>
-    <nav aria-label="About"><a href="#story">Our story</a><a href="#craft">The craft</a><a href="#faq">Questions</a></nav>
+    <nav aria-label="About"><a href="#story">Our story</a><a href="#craft">The craft</a><a href="https://thescriptandsoul.com/pages/faq" target="_blank" rel="noopener">Questions</a></nav>
     <nav aria-label="Contact"><a href="https://www.instagram.com/scriptandsoul.official" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/scriptandsoul.official/" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/919352682098" target="_blank" rel="noopener">WhatsApp</a></nav>
   </div>
 </footer>
