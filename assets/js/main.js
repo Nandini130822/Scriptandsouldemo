@@ -17,10 +17,9 @@ const products = {
 
 /* Collection */
 const scents = Object.entries(products).filter(([, p]) => p.phases);
-const nameClass = id => id === 'the-unwritten' ? 'name caps' : 'name';
 $('.shelf').innerHTML = scents.map(([id, p]) => `<article class="card" id="${id}">
   <a class="shot" href="#notes" data-note="${id}" aria-label="Read the notes of ${p.name}"><img src="${img(p.thumb.replace('t-', 's-'))}" alt="${p.name}, 50 ml bottle" loading="lazy"><img src="${img(p.thumb.replace('t-', 'b-'))}" alt="" loading="lazy"></a>
-  <h3 class="${nameClass(id)}">${p.name}</h3>
+  <h3 class="name">${p.name}</h3>
   <p>${p.phases.map(x => x[2][0]).join(', ')}</p>
   <div class="card-row"><p>${inr(p.price)} <s>${inr(p.was)}</s></p><button data-add="${id}" aria-label="Add ${p.name} to bag">Add to bag</button></div>
 </article>`).join('');
