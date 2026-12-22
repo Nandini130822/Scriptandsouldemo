@@ -296,3 +296,24 @@ blockquote p{font-size:1.125rem;line-height:1.6}summary{font-size:1.0625rem}
 /* Swipe rows on small screens: never hide what sits off to the side */
 @media (max-width:900px){.js .card.rv,.js .quotes .rv{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+/* Easier to press with a thumb */
+@media (max-width:932px),(hover:none){
+  .crumb a,.contact dd a{display:inline-block;padding:.6rem 0;margin:-.35rem 0}
+  .card-row button,.link,.rating{min-height:2.75rem;display:inline-flex;align-items:center}
+  footer nav a{padding:.45rem 0}
+}
+/* Folded phones */
+@media (max-width:340px){
+  .hero h1{font-size:1.3rem;letter-spacing:0}
+  .add-row{flex-wrap:wrap}.add-row .btn{flex:1 0 100%}
+  .revs-head{flex-direction:column;align-items:flex-start}
+}
+/* Very large monitors: everything set in rem grows with the screen */
+@media (min-width:1921px){html{font-size:clamp(16px,.84vw,28px)}}
+/* Larger reading size, hero first */
+body{font-size:1.0625rem}
+.nav-btn,.nav-shop{font-size:1.0625rem}
+.hero-foot p{font-size:clamp(1.125rem,1.5vw,1.5rem);line-height:1.5;max-width:21em}
+.hero-foot .btn{font-size:clamp(1.0625rem,1.25vw,1.25rem);min-height:3.5rem}
+@media (min-width:901px){.hero h1{font-size:clamp(2.75rem,min(5.2vw,9.6vh),6.4rem);line-height:1.1}}
+@media (min-width:341px) and (max-width:900px) and (min-height:521px){.hero h1{font-size:clamp(1.65rem,8.1vw,4.2rem)}}
